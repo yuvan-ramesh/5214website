@@ -1051,3 +1051,6 @@ body[data-page="sponsor"] .footer-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 369px) { .header-actions .header-sponsor { display: none; } }
 .nw { white-space: nowrap; }
+
+/* Transparent team portraits: display whole images without cropping or stretching. */
+.member-face > .member-portrait { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }

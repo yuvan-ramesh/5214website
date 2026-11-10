@@ -364,7 +364,20 @@ page('About', 'Helios is FTC Team 5214 from The Quarry Lane School in Dublin, Ca
 
 
 # ================================================================ TEAM
+TEAM_PORTRAITS = {
+    "Yuvan Ramesh": "team-yuvan-ramesh.webp",
+    "Elan Jain": "team-elan-jain.webp",
+    "Damodar Kriplani": "team-damodar-kriplani.webp",
+    "Bryan Pan": "team-bryan-pan.webp",
+    "Neel Gupta": "team-neel-gupta.webp",
+}
+
 def member_card(name, role, initials):
+    portrait = TEAM_PORTRAITS.get(name)
+    if portrait:
+        return (f'<li class="member" data-tilt><div class="member-face">'
+                f'<img class="member-portrait" src="/assets/{portrait}" width="433" height="577" loading="lazy" decoding="async" alt="Portrait of {name}"></div>'
+                f'<div class="member-meta"><h3>{name}</h3><p>{role}</p></div></li>')
     return (f'<li class="member" data-tilt><div class="member-face" role="img" aria-label="Photo coming soon for {name}">'
             f'<span class="member-initials" aria-hidden="true">{initials}</span><span class="member-rays" aria-hidden="true"></span></div>'
             f'<div class="member-meta"><h3>{name}</h3><p>{role}</p></div></li>')
