@@ -401,6 +401,13 @@ outreach_photos = [
     ('intellikits-rubber-band-car.webp', 631, 581, 'A blue rubber-band-powered model car', 'A finished rubber band car'),
 ]
 photo_grid = ''.join(f'<figure class="photo-card"><div class="photo-card-img" data-reveal-img><div class="reveal-img-inner"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{a}"></div></div><figcaption>{c}</figcaption></figure>' for f, w, h, a, c in outreach_photos)
+nov9_photos = [
+    ('lakeside-nov9-programmer-activity.webp', 1600, 1072, 'A Helios member pointing at the “Can you think like a programmer?” slide while kids watch', 'The “Can you think like a programmer?” activity'),
+    ('lakeside-nov9-presenting.webp', 1600, 1072, 'Two Helios members presenting to the kids', 'Presenting to the kids'),
+    ('lakeside-nov9-programming.webp', 1100, 1642, 'A Helios member walking the kids through the programming activity', 'Walking through the activity'),
+    ('lakeside-nov9-building.webp', 1400, 1270, 'Helios members looking at an IntelliKits part', 'Looking at one of the kits'),
+]
+nov9_grid = ''.join(f'<figure class="photo-card"><div class="photo-card-img" data-reveal-img><div class="reveal-img-inner"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{a}"></div></div><figcaption>{c}</figcaption></figure>' for f, w, h, a, c in nov9_photos)
 outreach = page_hero('Outreach', 'We run hands-on STEM events for younger kids.', 'Community') + f'''
 <section class="section" data-theme="light" id="lakeside-2026"><div class="container">
 <div class="story">
@@ -417,12 +424,26 @@ outreach = page_hero('Outreach', 'We run hands-on STEM events for younger kids.'
 </div>
 <div class="photo-grid">{photo_grid}</div>
 </div></section>
+<section class="section outreach-event--alt" data-theme="light" id="lakeside-pleasant-hill-2026"><div class="container">
+<div class="story story--stack">
+<div class="story-copy">
+<p class="page-meta">November 9, 2026 · Pleasant Hill, CA</p>
+<h2 class="h2" data-split>{split('IntelliKits, *round two*')}</h2>
+</div>
+<div class="prose">
+<p>We ran another IntelliKits event, this time at Lakeside in Pleasant Hill.</p>
+<p>We started by explaining what IntelliKits are, then ran our “Can you think like a programmer?” activity with the kids. After that, everyone got a kit to build.</p>
+</div>
+{img_reveal('/assets/lakeside-nov9-intellikits-talk.webp', 2000, 923, 'Helios members explaining IntelliKits to kids at Lakeside in Pleasant Hill', 'story-photo story-photo--nov9', parallax='0.06')}
+</div>
+<div class="photo-grid photo-grid--four">{nov9_grid}</div>
+</div></section>
 <section class="section callout-sec" data-theme="dark"><div class="container callout">
 <h2 class="h2" data-split>{split('Want us at your event?')}</h2>
 <p>We can bring the robot and a set of IntelliKits to schools, libraries and community centers. Email us and tell us about your event.</p>
 {btn('/contact/', 'Contact us', 'sun', attrs=' data-magnetic')}
 </div></section>'''
-page('Outreach', 'Helios FTC 5214 brought our robot, a programming activity and IntelliKits to kids at the Lakeside community center in Concord.', 'outreach', outreach, '/outreach/')
+page('Outreach', 'Helios FTC 5214 runs IntelliKits STEM events for kids, including October 16 at Lakeside in Concord and November 9 at Lakeside in Pleasant Hill.', 'outreach', outreach, '/outreach/')
 
 # ================================================================ SEASONS
 archive = ''.join(f'<li><a href="{url}"{EXT}><span class="arc-year">{year}</span><strong>{name}</strong><span class="arc-tag">FIRST results</span>{arrow_diag}</a></li>' for year, name, url in seasons[2:])
@@ -548,15 +569,15 @@ PERKS = [  # perk, first tier index that gets it
     ('Your own Presenting Sponsor page on our website and all our social media', 4),
     ('Highlighted in our Team Engineering Portfolio', 4),
 ]
-BUDGET = [  # category, dollars, what it pays for
+BUDGET = [  # category, dollars, what it pays for (estimated yearly expenses, sponsorship packet)
     ('Event Registration', 1500, 'Entry fees for league meets and tournaments.'),
-    ('Travel', 1000, 'Getting the team and the robot to events.'),
+    ('Travel', 1500, 'Getting the team and the robot to events.'),
+    ('Robot Mechanical', 1300, 'Mechanical robot parts.'),
     ('Robot Electrical', 700, 'Motors, servos, sensors and wiring.'),
     ('Practice Half Field', 700, 'A half field of our own, so our drivers can practice more. The field we use now has limited access.'),
     ('Outreach', 500, 'Supplies for outreach, like the filament we use to 3D print IntelliKits.'),
     ('Tools and Equipment', 500, 'The tools we use to build and fix the robot.'),
     ('Raw Materials', 500, 'Raw materials for building robot parts.'),
-    ('Robot Mechanical', 300, 'Mechanical robot parts.'),
     ('Team Apparel', 300, 'Team shirts and hoodies. Radiance sponsors and up get their logo on the hoodie.'),
 ]
 BUDGET_TOTAL = sum(b[1] for b in BUDGET)
@@ -570,6 +591,9 @@ TIER_ICONS = {
     'corona': '<circle cx="12" cy="12" r="5.2" fill="currentColor"/>' + ''.join(
         f'<path d="M12 {1.6} V{4.4}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" transform="rotate({a} 12 12)"/>' for a in range(0, 360, 30)),
 }
+BONFIRE_ICON = '<svg class="tier-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 2.7 3.9 4.6 3.9 8.6A3.9 3.9 0 0 1 12 15a3.9 3.9 0 0 1-3.9-3.9c0-1.7.8-2.9 1.7-3.8.2 1.2.8 2 1.6 2.4-.3-2.6.3-5.2.6-7.2Z" fill="currentColor"/><path d="m4.5 20.5 15-4m-15 0 15 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+
+
 def tier_icon(key):
     return f'<svg class="tier-icon" viewBox="0 0 24 24" aria-hidden="true">{TIER_ICONS[key]}</svg>'
 check = '<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6 7.4-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -591,10 +615,10 @@ sp_hero = f'''<section class="sp-hero" data-theme="dark"><div class="container s
 <div class="sp-hero-copy">
 <p class="page-meta">Sponsorship · 2026–27</p>
 <h1 class="page-title" data-split>{split('Sponsor Helios')}</h1>
-<p class="page-lead">We’re trying to make STEM accessible to everyone. It costs about $6,000 to run Helios for a year: robot parts, event fees, tools, travel and the outreach we run for younger kids. Every sponsor helps.</p>
-<div class="sp-hero-actions">{btn('#build', 'Pick your tier', 'sun', attrs=' data-magnetic')}{btn('/assets/helios-sponsorship-package.pdf', 'Download the PDF', 'line', icon=download, attrs=' download data-magnetic')}</div>
+<p class="page-lead">We’re trying to make STEM accessible to everyone. It costs about {money(BUDGET_TOTAL)} to run Helios for a year: robot parts, event fees, tools, travel and the outreach we run for younger kids. Every sponsor helps.</p>
+<div class="sp-hero-actions">{btn('#build', 'Pick your tier', 'sun', attrs=' data-magnetic')}{btn('/assets/helios-sponsorship-packet.pdf', 'Download the PDF', 'line', icon=download, attrs=' download data-magnetic')}</div>
 </div>
-<div class="sp-hero-goal" aria-label="$6,000 to run Helios for one year">
+<div class="sp-hero-goal" aria-label="{money(BUDGET_TOTAL)} to run Helios for one year">
 <span class="sp-hero-label">To run Helios for one year</span>
 <strong>$<span data-count="{BUDGET_TOTAL}">{BUDGET_TOTAL:,}</span></strong>
 <div class="sp-hero-tiers" aria-hidden="true">{"".join(f'<span class="tier--{k}">{tier_icon(k)}</span>' for k, *_ in TIERS)}</div>
@@ -627,7 +651,7 @@ builder = f'''<section class="section sp-build" id="build" data-theme="dark" dat
 </div>
 <div class="sp-presets" role="group" aria-label="Quick amounts">{tier_btns}</div>
 <div class="sp-cover">
-<div class="sp-cover-top"><span>Share of our $6,000 year</span><strong data-sp-pct>8%</strong></div>
+<div class="sp-cover-top"><span>Share of our {money(BUDGET_TOTAL)} year</span><strong data-sp-pct>8%</strong></div>
 <div class="sp-cover-bar"><i data-sp-bar></i></div>
 <p class="sp-cover-text" data-sp-covers>Enough to cover our Outreach budget for the year.</p>
 </div>
@@ -661,7 +685,7 @@ tier_table = f'''<section class="section sp-tiers" id="tiers" data-theme="light"
 seg = ''.join(f'<button type="button" class="sp-seg" style="--w:{c / BUDGET_TOTAL:.4f};--i:{i};--c:{BUDGET_COLORS[i]}" data-seg="{i}" aria-label="{n}, {money(c)}"></button>' for i, (n, c, _) in enumerate(BUDGET))
 legend = ''.join(f'<li><button type="button" class="sp-leg" data-seg="{i}" style="--i:{i};--c:{BUDGET_COLORS[i]}"><span class="sp-leg-dot"></span><span class="sp-leg-name">{n}</span><span class="sp-leg-cost">{money(c)}</span><span class="sp-leg-desc">{d}</span></button></li>' for i, (n, c, d) in enumerate(BUDGET))
 budget = f'''<section class="section sp-budget" data-theme="light"><div class="container">
-{section_head('Where the *$6,000* goes', 'Our estimated costs for one year. Tap a category to see what it pays for.')}
+{section_head(f'Where the *{money(BUDGET_TOTAL)}* goes', 'Our estimated costs for one year, including the practice half field we’re raising money for this season. Tap a category to see what it pays for.')}
 <div class="sp-budget-card" data-sp-budget>
 <div class="sp-bar" data-reveal-bar>{seg}</div>
 <div class="sp-budget-grid">
@@ -669,6 +693,25 @@ budget = f'''<section class="section sp-budget" data-theme="light"><div class="c
 <div class="sp-budget-detail"><span class="sp-detail-label">Selected</span><strong class="sp-detail-name" data-sp-dname>Event Registration</strong><span class="sp-detail-cost" data-sp-dcost>$1,500 · 25% of the year</span><p data-sp-ddesc>{BUDGET[0][2]}</p></div>
 </div>
 <div class="sp-total"><span>Total budget</span><strong>{money(BUDGET_TOTAL)}</strong></div>
+</div>
+</div></section>'''
+
+# ---- FTC Bonfire sponsorship
+bonfire = f'''<section class="section sp-bonfire" id="bonfire" data-theme="light"><div class="container">
+<div class="sp-bf-card" data-bonfire>
+<div class="sp-bf-preview">
+<div class="sp-bf-mock" aria-hidden="true">{"".join('<span></span>' for _ in range(8))}</div>
+<div class="sp-bf-brand"><span class="sp-bf-flame">{BONFIRE_ICON}</span><strong>Bonfire</strong><span class="sp-bf-by">presented by <b data-bf-name>Your business</b></span></div>
+<label class="sp-bf-try"><span>See your name on it</span><input type="text" maxlength="40" placeholder="Your business name" autocomplete="organization" data-bf-input></label>
+</div>
+<div class="sp-bf-copy">
+<p class="sp-raise-kicker">Another way to sponsor</p>
+<h2 class="sp-bf-title">Sponsor FTC Bonfire</h2>
+<p>FTC Bonfire is our free scouting and strategy platform for the whole FTC community, on the web and in iOS and Android apps. It’s the #1 scouting app in FTC.</p>
+<p>We’re looking for Bonfire sponsors. Your name goes on the website as <strong>“Bonfire presented by”</strong> your business, which gets you a lot of recognition across FTC.</p>
+<dl class="sp-bf-facts"><div><dt>Users</dt><dd>1,000+</dd></div><div><dt>Teams</dt><dd>500+</dd></div><div><dt>Platforms</dt><dd>Web, iOS, Android</dd></div></dl>
+{btn('#sponsor-form', 'Ask about Bonfire', 'sun', attrs=' data-bf-go data-magnetic')}
+</div>
 </div>
 </div></section>'''
 
@@ -729,6 +772,7 @@ community = f'''<section class="section sp-community" data-theme="light"><div cl
 
 # ---- form
 tier_pills = ''.join(f'<label class="pill sp-tier-pill tier--{k}"><input type="radio" name="tier" value="{n}"{" checked" if k == "plasma" else ""}><span>{tier_icon(k)}{n}</span></label>' for k, n, *_ in TIERS)
+tier_pills += f'<label class="pill sp-tier-pill tier--bonfire"><input type="radio" name="tier" value="Bonfire"><span>{BONFIRE_ICON}Bonfire</span></label>'
 sp_form = f'''<section class="section sp-contact" id="sponsor-form" data-theme="light"><div class="container sp-contact-grid">
 <div class="sp-contact-copy">
 <h2 class="h2" data-split>{split('Let’s *talk*')}</h2>
@@ -737,7 +781,7 @@ sp_form = f'''<section class="section sp-contact" id="sponsor-form" data-theme="
 </div>
 <form class="contact-form" id="sponsor-inquiry" data-contact-form data-subject="Sponsorship or support" data-sponsor-form novalidate>
 <h3 class="form-title">Sponsorship inquiry</h3>
-<fieldset class="form-field"><legend>Tier</legend><div class="pills">{tier_pills}</div></fieldset>
+<fieldset class="form-field"><legend>What you’d like to sponsor</legend><div class="pills">{tier_pills}</div></fieldset>
 <div class="form-row"><div class="form-field"><label for="sp-name">Your name <span>*</span></label><input id="sp-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
 <div class="form-field"><label for="sp-email">Email <span>*</span></label><input id="sp-email" name="email" type="email" autocomplete="email" maxlength="200" required></div></div>
 <div class="form-row"><div class="form-field"><label for="sp-org">Business or organization</label><input id="sp-org" name="org" type="text" autocomplete="organization" maxlength="160"></div>
@@ -749,8 +793,8 @@ sp_form = f'''<section class="section sp-contact" id="sponsor-form" data-theme="
 </form>
 </div></section>'''
 
-sponsor = sp_hero + impact + builder + tier_table + budget + success + community + sp_form + f'<script type="application/json" id="sponsor-data">{sponsor_data}</script>'
-page('Sponsor', 'Sponsor Helios FTC 5214. It costs about $6,000 to run the team for a year. See our five sponsorship tiers, what each one includes and where the money goes.', 'sponsor', sponsor, '/sponsor/')
+sponsor = sp_hero + impact + builder + tier_table + budget + bonfire + success + community + sp_form + f'<script type="application/json" id="sponsor-data">{sponsor_data}</script>'
+page('Sponsor', f'Sponsor Helios FTC 5214. It costs about {money(BUDGET_TOTAL)} to run the team for a year. See our five sponsorship tiers, what each one includes and where the money goes.', 'sponsor', sponsor, '/sponsor/')
 
 
 print('Generated', len(list(P.rglob('index.html'))), 'pages')

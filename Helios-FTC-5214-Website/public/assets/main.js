@@ -646,7 +646,7 @@
     const covers = (a) => {
       if (a >= D.total) return 'That covers everything it costs to run Helios for a year.';
       const fits = D.budget.filter((b) => b.cost <= a);
-      if (!fits.length) return `That’s ${Math.round((a / D.budget[D.budget.length - 1].cost) * 100)}% of our robot mechanical parts budget.`;
+      if (!fits.length) { const lo = D.budget[D.budget.length - 1]; return `That’s ${Math.round((a / lo.cost) * 100)}% of our ${lo.name.toLowerCase()} budget.`; }
       const best = Math.max(...fits.map((b) => b.cost));
       const pick = fits.find((b) => b.cost === best && b.name === 'Practice Half Field') || fits.find((b) => b.cost === best);
       return `Enough to cover our whole ${pick.name.toLowerCase()} budget for the year (${fmt(pick.cost)}).`;
@@ -707,6 +707,18 @@
       c.addEventListener('pointerleave', () => { delete table.dataset.hover; });
     });
     update(500);
+
+    // FTC Bonfire: preview the sponsor's name and preselect Bonfire in the form
+    const bf = document.querySelector('[data-bonfire]');
+    if (bf) {
+      const nameEl = bf.querySelector('[data-bf-name]'), bfIn = bf.querySelector('[data-bf-input]');
+      bfIn.addEventListener('input', () => { nameEl.textContent = bfIn.value.trim() || 'Your business'; });
+      bf.querySelector('[data-bf-go]').addEventListener('click', () => {
+        if (!sform) return;
+        const r = sform.querySelector('input[name="tier"][value="Bonfire"]'); if (r) r.checked = true;
+        const org = sform.querySelector('[name="org"]'); if (org && bfIn.value.trim() && !org.value) org.value = bfIn.value.trim();
+      });
+    }
 
     // budget
     const bud = document.querySelector('[data-sp-budget]');
