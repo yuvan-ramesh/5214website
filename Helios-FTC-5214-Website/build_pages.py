@@ -16,6 +16,8 @@ SCHOOL_URL = 'https://www.quarrylane.org/'
 INSTAGRAM = 'https://www.instagram.com/ftc5214helios/'
 EMAIL = '5214.helios@gmail.com'
 MEET1 = '/seasons/biobuzz/east-bay-meet-one/'
+MEET2 = '/seasons/biobuzz/east-bay-meet-two/'
+MEET2_FIRST = 'https://ftc-events.firstinspires.org/2026/USCANOEBM2'
 EXT = ' target="_blank" rel="noopener noreferrer"'
 
 # Robot images. Front = real photo of Eclipse (cut out), back = the CAD from the exact same camera angle.
@@ -136,7 +138,8 @@ def xray(cls='', label='Eclipse, the Helios 2026–27 robot', priority=False, li
 # ---------------------------------------------------------------- layout
 NAV = [('Home', '/', 'home', 'meet1-team-robot.webp'), ('About', '/about/', 'about', 'meet1-team-hands.webp'),
        ('Team', '/team/', 'team', 'meet1-teammates-strategy.webp'), ('Outreach', '/outreach/', 'outreach', 'lakeside-team-workshop.webp'),
-       ('Seasons', '/seasons/', 'seasons', 'meet1-robot-game.webp'), ('Sponsor', '/sponsor/', 'sponsor', 'meet1-robot-field.webp'),
+       ('Seasons', '/seasons/', 'seasons', 'meet1-robot-game.webp'), ('Events', '/events/', 'events', 'meet2-team-robot.webp'),
+       ('Sponsor', '/sponsor/', 'sponsor', 'meet1-robot-field.webp'),
        ('Contact', '/contact/', 'contact', 'meet1-robot-workbench.webp')]
 
 
@@ -177,7 +180,7 @@ def footer():
 <div class="copy-row"><a class="footer-email" href="mailto:{EMAIL}">{EMAIL}</a><button class="copy-btn" type="button" data-copy="{EMAIL}">{copy_icon}<span>Copy</span></button></div>
 </div>
 <div class="footer-cols">
-<div class="footer-col"><span class="footer-label">Pages</span><a href="/about/">About</a><a href="/team/">Team</a><a href="/outreach/">Outreach</a><a href="/seasons/">Seasons</a><a href="/sponsor/">Sponsor</a><a href="/contact/">Contact</a></div>
+<div class="footer-col"><span class="footer-label">Pages</span><a href="/about/">About</a><a href="/team/">Team</a><a href="/outreach/">Outreach</a><a href="/seasons/">Seasons</a><a href="/events/">Events</a><a href="/sponsor/">Sponsor</a><a href="/contact/">Contact</a></div>
 <div class="footer-col"><span class="footer-label">Follow</span><a href="{INSTAGRAM}"{EXT}>Instagram</a><a href="{TEAM_SOURCE}"{EXT}>FIRST team profile</a><a href="{SCHOOL_URL}"{EXT}>The Quarry Lane School</a></div>
 </div>
 </div>
@@ -237,7 +240,7 @@ home_hero = f'''<section class="hero" data-theme="dark" data-hero>
 <div class="hero-side">
 <button class="xray-toggle xray-toggle--dark" type="button" data-xray-toggle aria-pressed="false">{xray_icon}<span class="xray-toggle-text" data-on="Show the robot" data-off="Show the CAD">Show the CAD</span></button>
 <p class="xray-hint">Move your mouse over Eclipse to see the CAD underneath.</p>
-<a class="latest" href="{MEET1}"><img src="/assets/meet1-score-118.webp" width="1024" height="768" alt="" loading="lazy"><span><small>Latest</small><strong>East Bay League Meet One</strong><span>Nov 1 · 118-point alliance high score</span></span>{arrow}</a>
+<a class="latest" href="{MEET2}"><img src="/assets/meet2-score-120.webp" width="1680" height="1260" alt="" loading="lazy"><span><small>Latest</small><strong>East Bay League Meet 2</strong><span>Dec 6 · 120-point event high score</span></span>{arrow}</a>
 </div>
 </div>
 </section>'''
@@ -253,7 +256,7 @@ intro = f'''<section class="intro" data-theme="dark"><div class="container">
 <div><dt>Seasons in FTC</dt><dd data-count="16">16</dd></div>
 <div><dt>Rookie season</dt><dd>2010</dd></div>
 <div><dt>DECODE match record</dt><dd>11–7</dd></div>
-<div><dt>Meet One high score</dt><dd data-count="118">118</dd></div>
+<div><dt>East Bay League rank</dt><dd>2nd</dd></div>
 </dl></div></section>'''
 
 spin_notes = [
@@ -370,6 +373,8 @@ TEAM_PORTRAITS = {
     "Damodar Kriplani": "team-damodar-kriplani.webp",
     "Bryan Pan": "team-bryan-pan.webp",
     "Neel Gupta": "team-neel-gupta.webp",
+    "Ronav Gupta": "team-ronav-gupta.webp",
+    "Rishi Mamdur": "team-rishi-mamdur.webp",
 }
 
 def member_card(name, role, initials):
@@ -467,11 +472,18 @@ biobuzz = page_hero('BIOBUZZ', 'BIOBUZZ is this year’s FTC game. Our robot is 
 <div class="robot-stage">{xray('xray--dark', 'Eclipse, our 2026–27 robot')}<button class="xray-toggle xray-toggle--dark" type="button" data-xray-toggle aria-pressed="false">{xray_icon}<span class="xray-toggle-text" data-on="Show the robot" data-off="Show the CAD">Show the CAD</span></button></div>
 </div></section>
 <section class="section" data-theme="light"><div class="container">
-{section_head('Events', 'East Bay League meets this season.', tlink('https://ftc-resources.firstinspires.org/ftc/game', 'Official game info', True))}
+{section_head('Events', 'East Bay League meets this season, newest first.', tlink('/events/', 'All events'))}
+<div class="event-cards">
+<a class="event-card" href="{MEET2}">
+{img_reveal('/assets/meet2-team-robot.webp', 1680, 1260, 'Helios team members with Eclipse at East Bay League Meet 2', 'event-card-img')}
+<div class="event-card-body"><p class="page-meta">December 6, 2026 · Dublin, CA</p><h3>East Bay League Meet 2</h3><p>We’re 2nd in the league after two meets, at 9-1-0. With 14259 TURBΩ V8 we won Qualification 12 120 to 103, the high score of the event.</p><span class="tlink"><span>Photos and results</span>{arrow}</span></div>
+</a>
 <a class="event-card" href="{MEET1}">
 {img_reveal('/assets/meet1-team-robot.webp', 1024, 768, 'Helios team members with Eclipse at East Bay League Meet One', 'event-card-img')}
 <div class="event-card-body"><p class="page-meta">November 1, 2026 · Dublin, CA</p><h3>East Bay League Meet One</h3><p>Our first meet of the season. In Qualification 17 our alliance scored 118, the high score of the event.</p><span class="tlink"><span>Photos and results</span>{arrow}</span></div>
 </a>
+</div>
+<p class="small-note">{tlink('https://ftc-resources.firstinspires.org/ftc/game', 'Official BIOBUZZ game info', True)}</p>
 </div></section>
 <div class="container next-wrap"><a class="next-link" href="/seasons/decode/"><span>Last season</span><strong>DECODE</strong>{arrow}</a></div>'''
 page('BIOBUZZ 2026–27', 'Helios FTC 5214 in the 2026–27 BIOBUZZ season: our robot Eclipse and our event results.', 'seasons', biobuzz, '/seasons/biobuzz/')
@@ -551,6 +563,123 @@ event_page = page_hero('Meet One', 'Our first East Bay League meet of BIOBUZZ. I
 </div></section>
 <div class="container next-wrap"><a class="next-link" href="/seasons/biobuzz/"><span>Back to</span><strong>BIOBUZZ</strong>{arrow}</a></div>'''
 page('East Bay League Meet One', 'Helios FTC 5214 at East Bay League Meet One on November 1, 2026: photos and our 118-point match.', 'seasons', event_page, MEET1)
+
+
+# ================================================================ EAST BAY LEAGUE MEET 2
+meet2_photos = [
+    ('meet2-team-robot.webp', 1680, 1260, 'The team with Eclipse', 'At the Quarry Lane Hall of Fame.'),
+    ('meet2-score-120.webp', 1680, 1260, '120 to 103', 'Qualification 12, the event high score. We were on the blue alliance with 14259 TURBΩ V8.'),
+    ('meet2-with-turbo.webp', 1680, 1260, 'With TURBΩ V8', 'Our Qualification 12 alliance partner, 14259 TURBΩ V8.'),
+    ('meet2-eclipse-turbo.webp', 1680, 1259, 'Two robots', 'Eclipse next to TURBΩ V8’s robot.'),
+    ('meet2-at-field.webp', 1260, 1680, 'At the field', 'Team members by the driver station.'),
+    ('meet2-pits.webp', 1260, 1680, 'In the pits', 'Working on Eclipse between matches.'),
+    ('meet2-code-check.webp', 1260, 1680, 'Code and controls', 'Checking the code and the controller before a match.'),
+]
+gallery2 = ''.join(
+    f'<figure class="gallery-item"><a href="/assets/{f}" target="_blank" rel="noopener noreferrer" data-lightbox-item aria-label="Open full photo: {t}">'
+    f'<img src="/assets/{f}" width="{w}" height="{h}" {"loading=" + chr(34) + "eager" + chr(34) if i == 0 else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async" alt="{t}"><span class="gallery-zoom">{expand}</span></a>'
+    f'<figcaption><strong>{t}</strong><span>{c}</span></figcaption></figure>'
+    for i, (f, w, h, t, c) in enumerate(meet2_photos))
+q12 = [('Leave & park', 20, 21), ('Hive', 100, 80), ('Flower', 0, 0), ('Garden', 0, 2), ('Foul', 0, 0)]
+q12_rows = ''.join(f'<li><span class="bd-val bd-blue">{b}</span><span class="bd-bar"><i class="bd-b" style="--v:{b / 100:.2f}"></i><i class="bd-r" style="--v:{r / 100:.2f}"></i></span><span class="bd-name">{n}</span><span class="bd-val bd-red">{r}</span></li>' for n, b, r in q12)
+# league standings after Meet 2 (from FIRST)
+standings = [
+    (1, '14259', 'TURBΩ V8', 4.10, 65.40, 1.90, 22.80, '10-0-0', 10),
+    (2, '5214', 'Helios', 3.60, 68.00, 2.20, 14.70, '9-1-0', 10),
+    (3, '32098', 'Robo Raptors', 2.80, 53.50, 1.50, 15.80, '6-4-0', 10),
+    (4, '15034', 'Team HotsBOTS', 2.70, 58.50, 1.70, 17.60, '6-4-0', 10),
+    (5, '32340', 'Loading...', 2.70, 54.80, 1.50, 19.00, '6-4-0', 10),
+    (6, '25810', 'Cerberus', 2.60, 53.50, 1.50, 16.40, '6-4-0', 10),
+    (7, '36705', 'Dark Force Robotics', 2.40, 49.80, 1.30, 11.00, '6-4-0', 10),
+    (8, '36721', 'The Janitors', 2.10, 39.10, 0.60, 11.50, '4-6-0', 10),
+    (9, '30473', 'Duck', 2.00, 41.10, 1.00, 9.70, '5-5-0', 10),
+    (10, '14770', 'Control+Q', 1.70, 40.00, 1.00, 11.00, '4-6-0', 10),
+    (11, '11920', 'QLS RaD Team', 1.30, 29.40, 0.50, 7.40, '3-7-0', 10),
+    (12, '23808', 'Innovix', 1.10, 36.90, 0.80, 10.70, '2-8-0', 10),
+    (13, '30474', 'reVolters', 1.00, 32.10, 0.60, 9.10, '2-8-0', 10),
+    (14, '37313', 'Fallon Mustangs', 1.00, 28.20, 0.50, 7.80, '2-8-0', 10),
+    (15, '23212', 'Dublin Robotics Cybirds', 0.60, 20.20, 0.40, 4.20, '1-4-0', 5),
+]
+st_cols = [('Rank', 'num'), ('Team', 'text'), ('Ranking points', 'num'), ('Avg match', 'num'), ('Avg tips', 'num'), ('Auto points', 'num'), ('W-L-T', 'wlt'), ('Plays', 'num')]
+st_head = ''.join(f'<th scope="col"><button type="button" class="st-sort" data-col="{i}" data-type="{t}">{n}<span class="st-arrow" aria-hidden="true"></span></button></th>' for i, (n, t) in enumerate(st_cols))
+st_body = ''.join(
+    f'<tr{" class=" + chr(34) + "is-us" + chr(34) if num == "5214" else ""}><td data-v="{rk}">{rk}</td><td data-v="{name}"><b>{num}</b> {name}</td>'
+    f'<td data-v="{rp}">{rp:.2f}</td><td data-v="{am}">{am:.2f}</td><td data-v="{tp}">{tp:.2f}</td><td data-v="{ap}">{ap:.2f}</td><td data-v="{wlt}">{wlt}</td><td data-v="{pl}">{pl}</td></tr>'
+    for rk, num, name, rp, am, tp, ap, wlt, pl in standings)
+meet2_page = page_hero('Meet 2', 'Our second East Bay League meet, at Quarry Lane. With 14259 TURBΩ V8 we won Qualification 12 120 to 103, the high score of the event, and we’re 2nd in the league after two meets.', 'December 6, 2026 · Quarry Lane School, Dublin, CA', top=back_biobuzz) + f'''
+<section class="section m2-score" data-theme="dark"><div class="container">
+<div class="m2-score-grid">
+<div class="score score--blue m2-big"><span>Qualification 12 · Blue alliance · Event high score</span><strong data-count="120">120</strong><em>to 103</em><p class="m2-teams">5214 Helios + 14259 TURBΩ V8 vs 15034 Team HotsBOTS + 32098 Robo Raptors</p></div>
+<div class="m2-breakdown" data-reveal-bars>
+<div class="bd-head"><span class="bd-blue">Blue 120</span><span>Score breakdown</span><span class="bd-red">Red 103</span></div>
+<ul>{q12_rows}</ul>
+</div>
+</div>
+<dl class="m2-stats">
+<div><dt>League rank after two meets</dt><dd>2nd</dd></div>
+<div><dt>League record</dt><dd>9-1-0</dd></div>
+<div><dt>Average match score, highest in the league</dt><dd>68.0</dd></div>
+<div><dt>Ranking points</dt><dd>3.60</dd></div>
+</dl>
+<p class="scores-note">{tlink(MEET2_FIRST, 'Full results on FIRST', True)}</p>
+</div></section>
+<section class="section" data-theme="light"><div class="container">
+{section_head('League *standings*', 'East Bay League rankings after Meet 2. Select a column to sort.')}
+<div class="st-wrap" data-standings><table class="st-table"><thead><tr>{st_head}</tr></thead><tbody>{st_body}</tbody></table></div>
+</div></section>
+<section class="section" data-theme="light" id="photos"><div class="container">
+{section_head('Photos', 'Select any photo to see it full size.')}
+<div class="gallery" data-lightbox>{gallery2}</div>
+</div></section>
+<div class="container next-wrap"><a class="next-link" href="{MEET1}"><span>Previous meet</span><strong>Meet One</strong>{arrow}</a></div>'''
+page('East Bay League Meet 2', 'Helios FTC 5214 at East Bay League Meet 2 on December 6, 2026: a 120-point event high score, 2nd in the league at 9-1-0, and photos.', 'seasons', meet2_page, MEET2)
+
+# ================================================================ EVENTS
+cal = lambda m, d, y: f'<span class="ev-cal"><small>{m}</small><b>{d}</b><i>{y}</i></span>'
+events_now = [  # month, day, type, title, place, line, link, image
+    ('Dec', '6', '2026', 'competition', 'East Bay League Meet 2', 'Quarry Lane School, Dublin', '120-point event high score with 14259 TURBΩ V8. 2nd in the league after two meets, 9-1-0.', MEET2, 'meet2-team-robot.webp'),
+    ('Nov', '9', '2026', 'outreach', 'IntelliKits in Pleasant Hill', 'Lakeside, Pleasant Hill', 'Our “Can you think like a programmer?” activity, then the kids built IntelliKits.', '/outreach/#lakeside-pleasant-hill-2026', 'lakeside-nov9-intellikits-talk.webp'),
+    ('Nov', '1', '2026', 'competition', 'East Bay League Meet One', 'Quarry Lane School, Dublin', 'Our first meet of BIOBUZZ. 118-point alliance high score in Qualification 17.', MEET1, 'meet1-team-robot.webp'),
+    ('Oct', '16', '2026', 'outreach', 'IntelliKits at Lakeside', 'Lakeside Apartments, Concord', 'We showed kids our robot, ran a programming activity and built model cars.', '/outreach/#lakeside-2026', 'lakeside-team-workshop.webp'),
+]
+events_last = [
+    ('Feb', '8', '2026', 'competition', 'East Bay League Tournament', 'Our last event of DECODE', 'Won the Innovate Award, sponsored by RTX.', '/seasons/decode/', ''),
+    ('Jan', '18', '2026', 'competition', 'East Bay League Meet 3', '', '', '/seasons/decode/', ''),
+    ('Dec', '7', '2025', 'competition', 'East Bay League Meet 2', '', '', '/seasons/decode/', ''),
+    ('Nov', '9', '2025', 'competition', 'East Bay League Meet 1', '', '', '/seasons/decode/', ''),
+]
+type_label = {'competition': 'Competition', 'outreach': 'Outreach'}
+def ev_row(m, d, y, t, title, place, line, href, img):
+    thumb = f'<span class="ev-thumb"><img src="/assets/{img}" alt="" loading="lazy" decoding="async"></span>' if img else '<span class="ev-thumb ev-thumb--none" aria-hidden="true"></span>'
+    line_html = f'<span class="ev-line">{line}</span>' if line else ''
+    place_html = f'<span class="ev-place">{place}</span>' if place else ''
+    return (f'<li class="ev-item" data-type="{t}"><a href="{href}">{cal(m, d, y)}'
+            f'<span class="ev-main"><span class="ev-tag ev-tag--{t}">{type_label[t]}</span><strong>{title}</strong>{place_html}{line_html}</span>'
+            f'{thumb}<span class="ev-go" aria-hidden="true">{arrow}</span></a></li>')
+n_comp = sum(1 for e in events_now if e[3] == 'competition'); n_out = len(events_now) - n_comp
+events_page = page_hero('Events', 'Every competition and outreach event we’ve been to, newest first.', 'Helios · FTC Team 5214') + f'''
+<section class="section ev-sec" data-theme="light" data-events><div class="container">
+<div class="ev-filter" role="group" aria-label="Show events">
+<button type="button" class="ev-chip is-on" data-filter="all" aria-pressed="true">All</button>
+<button type="button" class="ev-chip" data-filter="competition" aria-pressed="false">Competitions</button>
+<button type="button" class="ev-chip" data-filter="outreach" aria-pressed="false">Outreach</button>
+</div>
+<div class="ev-group">
+<div class="ev-group-head"><h2>2026–27 <span class="serif">BIOBUZZ</span></h2><p>{len(events_now)} events so far: {n_comp} competitions, {n_out} outreach</p></div>
+<ol class="ev-list">{"".join(ev_row(*e) for e in events_now)}</ol>
+</div>
+<div class="ev-group">
+<div class="ev-group-head"><h2>2025–26 <span class="serif">DECODE</span></h2><p>Four official events, 11–7</p></div>
+<ol class="ev-list">{"".join(ev_row(*e) for e in events_last)}</ol>
+</div>
+<p class="ev-empty" data-ev-empty hidden>No events of this type yet.</p>
+</div></section>
+<section class="section callout-sec" data-theme="dark"><div class="container callout">
+<h2 class="h2" data-split>{split('Want us at your event?')}</h2>
+<p>We can bring the robot and a set of IntelliKits to schools, libraries and community centers. Email us and tell us about your event.</p>
+{btn('/contact/', 'Contact us', 'sun', attrs=' data-magnetic')}
+</div></section>'''
+page('Events', 'Every competition and outreach event Helios FTC 5214 has been to, including East Bay League meets and IntelliKits workshops.', 'events', events_page, '/events/')
 
 # ================================================================ SPONSOR
 TIERS = [  # key, name, min, max (None = no cap), label
@@ -723,8 +852,8 @@ success = f'''<section class="section sp-success" data-theme="dark"><div class="
 <div class="sp-success-grid">
 <div>
 <h2 class="h2" data-split>{split('A top team in our *league*')}</h2>
-<p class="sp-success-text">We’re ranked 2nd in the East Bay League so far this season with a 4-1-0 record. Our awards include the Innovate, Motivate and Judges’ Choice Awards.</p>
-<dl class="sp-record"><div><dt>League rank</dt><dd>2nd</dd></div><div><dt>W-L-T this season</dt><dd>4-1-0</dd></div></dl>
+<p class="sp-success-text">We’re ranked 2nd in the East Bay League after two meets with a 9-1-0 record, and our 68.0 average match score is the highest in the league. Our awards include the Innovate, Motivate and Judges’ Choice Awards.</p>
+<dl class="sp-record"><div><dt>League rank</dt><dd>2nd</dd></div><div><dt>W-L-T this season</dt><dd>9-1-0</dd></div></dl>
 </div>
 {img_reveal('/assets/meet1-robot-field.webp', 1120, 1680, 'Eclipse, our 2026–27 robot, on the field at East Bay League Meet One', 'sp-award')}
 </div>

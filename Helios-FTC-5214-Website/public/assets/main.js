@@ -746,6 +746,56 @@
     }
   }
 
+  /* ------------------------------------------------------------ Meet 2: score bars + sortable standings */
+  document.querySelectorAll('[data-reveal-bars]').forEach((el) => {
+    if (reduce || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }), { threshold: 0.35 });
+    io.observe(el);
+  });
+  document.querySelectorAll('[data-standings]').forEach((wrap) => {
+    const tbody = wrap.querySelector('tbody');
+    const btns = [...wrap.querySelectorAll('.st-sort')];
+    let col = 0, asc = true;
+    const val = (tr, i, type) => {
+      const v = tr.children[i].dataset.v;
+      if (type === 'num') return Number(v);
+      if (type === 'wlt') { const [w, l] = v.split('-').map(Number); return w - l * 0.001; }
+      return v.toLowerCase();
+    };
+    const sortBy = (i, type, dir) => {
+      const rows = [...tbody.rows];
+      rows.sort((a, b) => { const x = val(a, i, type), y = val(b, i, type); return (x > y ? 1 : x < y ? -1 : 0) * (dir ? 1 : -1); });
+      rows.forEach((r) => tbody.appendChild(r));
+      btns.forEach((b) => { const on = Number(b.dataset.col) === i; b.classList.toggle('is-sorted', on); b.classList.toggle('is-asc', on && dir); b.closest('th').setAttribute('aria-sort', on ? (dir ? 'ascending' : 'descending') : 'none'); });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.col), type = b.dataset.type;
+      if (i === col) asc = !asc; else { col = i; asc = type === 'text' || i === 0; }
+      sortBy(i, type, asc);
+    }));
+    sortBy(0, 'num', true);
+  });
+
+  /* ------------------------------------------------------------ events filter */
+  const evRoot = document.querySelector('[data-events]');
+  if (evRoot) {
+    const chips = [...evRoot.querySelectorAll('.ev-chip')];
+    const items = [...evRoot.querySelectorAll('.ev-item')];
+    const empty = evRoot.querySelector('[data-ev-empty]');
+    chips.forEach((c) => c.addEventListener('click', () => {
+      const f = c.dataset.filter;
+      chips.forEach((x) => { const on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+      let shown = 0;
+      items.forEach((it) => {
+        const show = f === 'all' || it.dataset.type === f;
+        if (show) { shown++; it.hidden = false; it.classList.add('is-out'); requestAnimationFrame(() => requestAnimationFrame(() => it.classList.remove('is-out'))); }
+        else it.hidden = true;
+      });
+      evRoot.querySelectorAll('.ev-group').forEach((g) => { g.hidden = !g.querySelector('.ev-item:not([hidden])'); });
+      if (empty) empty.hidden = shown > 0;
+    }));
+  }
+
   /* ------------------------------------------------------------ contact forms */
   document.querySelectorAll('#contact-form, [data-contact-form]').forEach((form) => {
     const feedback = form.querySelector('[data-form-feedback]') || document.getElementById('form-feedback');
