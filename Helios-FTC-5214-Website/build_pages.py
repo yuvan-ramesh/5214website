@@ -406,6 +406,19 @@ outreach_photos = [
     ('intellikits-rubber-band-car.webp', 631, 581, 'A blue rubber-band-powered model car', 'A finished rubber band car'),
 ]
 photo_grid = ''.join(f'<figure class="photo-card"><div class="photo-card-img" data-reveal-img><div class="reveal-img-inner"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{a}"></div></div><figcaption>{c}</figcaption></figure>' for f, w, h, a, c in outreach_photos)
+oct16_more = [
+    ('lakeside-oct16-building.webp', 1600, 1200, 'Helios members putting together a blue IntelliKits car on a table', 'Putting a car together'),
+    ('lakeside-oct16-testing.webp', 1600, 1200, 'A Helios member setting a blue IntelliKits car down on the sidewalk', 'Testing a car outside'),
+    ('lakeside-oct16-race.webp', 1600, 1200, 'Two kids, seen from behind, lining up their cars for a race while Helios members wait at the finish', 'Lining up for a race'),
+    ('lakeside-oct16-cars.webp', 1600, 1200, 'Three kids, seen from behind, sitting on the sidewalk with their cars', 'Ready to race'),
+]
+nov9_more = [
+    ('lakeside-nov9-slide.webp', 1600, 1200, 'A Helios member pointing at the “Can you think like a programmer?” slide', 'Getting the robot to the star'),
+    ('lakeside-nov9-testing.webp', 1600, 1200, 'Helios members trying out a yellow IntelliKits car', 'Trying out a car'),
+    ('lakeside-nov9-car-check.webp', 1600, 1200, 'A Helios member looking over a pink IntelliKits car', 'Looking over a car'),
+    ('lakeside-nov9-captain-car.webp', 1600, 1200, 'Two Helios members, one holding a yellow IntelliKits car', 'One of the finished cars'),
+]
+photo_row = lambda items: '<div class="photo-grid photo-row">' + ''.join(f'<figure class="photo-card"><div class="photo-card-img" data-reveal-img><div class="reveal-img-inner"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{a}"></div></div><figcaption>{c}</figcaption></figure>' for f, w, h, a, c in items) + '</div>'
 nov9_photos = [
     ('lakeside-nov9-programmer-activity.webp', 1600, 1072, 'A Helios member pointing at the “Can you think like a programmer?” slide while kids watch', 'The “Can you think like a programmer?” activity'),
     ('lakeside-nov9-presenting.webp', 1600, 1072, 'Two Helios members presenting to the kids', 'Presenting to the kids'),
@@ -421,13 +434,14 @@ outreach = page_hero('Outreach', 'We run hands-on STEM events for younger kids.'
 <h2 class="h2" data-split>{split('IntelliKits at *Lakeside*')}</h2>
 <div class="prose">
 <p>We ran a STEM event for kids in the youth program at the Lakeside Apartments community center in Concord.</p>
-<p>First we showed them our competition robot and explained how we designed and programmed it. Then the kids tried a programming activity and built model cars from our IntelliKits.</p>
+<p>First we showed them our competition robot and explained how we designed and programmed it. Then the kids tried a programming activity and built model cars from our IntelliKits. At the end we went outside and raced the cars.</p>
 <p>IntelliKits are simple engineering kits we put together so kids can build something themselves. We want more kids to get to try robotics, especially in places where programs and equipment are harder to find.</p>
 </div>
 </div>
 {img_reveal('/assets/lakeside-team-workshop.webp', 1050, 551, 'Helios members showing engineering models at the Lakeside community center', 'story-photo', 'eager', '0.06')}
 </div>
 <div class="photo-grid">{photo_grid}</div>
+{photo_row(oct16_more)}
 </div></section>
 <section class="section outreach-event--alt" data-theme="light" id="lakeside-pleasant-hill-2026"><div class="container">
 <div class="story story--stack">
@@ -442,6 +456,7 @@ outreach = page_hero('Outreach', 'We run hands-on STEM events for younger kids.'
 {img_reveal('/assets/lakeside-nov9-intellikits-talk.webp', 2000, 923, 'Helios members explaining IntelliKits to kids at Lakeside in Pleasant Hill', 'story-photo story-photo--nov9', parallax='0.06')}
 </div>
 <div class="photo-grid photo-grid--four">{nov9_grid}</div>
+{photo_row(nov9_more)}
 </div></section>
 <section class="section callout-sec" data-theme="dark"><div class="container callout">
 <h2 class="h2" data-split>{split('Want us at your event?')}</h2>
@@ -640,7 +655,7 @@ events_now = [  # month, day, type, title, place, line, link, image
     ('Dec', '6', '2026', 'competition', 'East Bay League Meet 2', 'Quarry Lane School, Dublin', '120-point event high score with 14259 TURBΩ V8. 2nd in the league after two meets, 9-1-0.', MEET2, 'meet2-team-robot.webp'),
     ('Nov', '9', '2026', 'outreach', 'IntelliKits in Pleasant Hill', 'Lakeside, Pleasant Hill', 'Our “Can you think like a programmer?” activity, then the kids built IntelliKits.', '/outreach/#lakeside-pleasant-hill-2026', 'lakeside-nov9-intellikits-talk.webp'),
     ('Nov', '1', '2026', 'competition', 'East Bay League Meet One', 'Quarry Lane School, Dublin', 'Our first meet of BIOBUZZ. 118-point alliance high score in Qualification 17.', MEET1, 'meet1-team-robot.webp'),
-    ('Oct', '16', '2026', 'outreach', 'IntelliKits at Lakeside', 'Lakeside Apartments, Concord', 'We showed kids our robot, ran a programming activity and built model cars.', '/outreach/#lakeside-2026', 'lakeside-team-workshop.webp'),
+    ('Oct', '16', '2026', 'outreach', 'IntelliKits at Lakeside', 'Lakeside Apartments, Concord', 'We showed kids our robot, ran a programming activity, built model cars and raced them.', '/outreach/#lakeside-2026', 'lakeside-team-workshop.webp'),
 ]
 events_last = [
     ('Feb', '8', '2026', 'competition', 'East Bay League Tournament', 'Our last event of DECODE', 'Won the Innovate Award, sponsored by RTX.', '/seasons/decode/', ''),

@@ -1191,3 +1191,10 @@ body[data-page="sponsor"] .footer-top { grid-template-columns: 1fr; }
   .st-table td:nth-child(2) { background: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .bd-bar i { transform: none; } }
+
+/* extra outreach photos: one row of four under each event's grid */
+.photo-grid.photo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; }
+.photo-row .photo-card, .photo-row .photo-card:nth-child(1), .photo-row .photo-card:nth-child(2) { grid-column: auto; }
+@media (max-width: 1024px) {
+  .photo-grid.photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+}
