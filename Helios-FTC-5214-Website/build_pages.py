@@ -17,6 +17,12 @@ INSTAGRAM = 'https://www.instagram.com/ftc5214helios/'
 EMAIL = '5214.helios@gmail.com'
 MEET1 = '/seasons/biobuzz/east-bay-meet-one/'
 MEET2 = '/seasons/biobuzz/east-bay-meet-two/'
+# Current sponsors: (name, logo file in public/assets, logo width, logo height, website, display height in px)
+SPONSORS = [
+    ('FluidCloud', 'sponsor-fluidcloud.png', 1000, 128, 'https://www.fluidcloud.com/', 48),
+    ('Slack', 'sponsor-slack.png', 400, 400, 'https://slack.com/', 76),
+    ('The Quarry Lane School', 'sponsor-quarry-lane.png', 200, 223, 'https://www.quarrylane.org/', 96),
+]
 MEET2_FIRST = 'https://ftc-events.firstinspires.org/2026/USCANOEBM2'
 EXT = ' target="_blank" rel="noopener noreferrer"'
 
@@ -214,6 +220,17 @@ def page_hero(title, lead, meta='', extra='', top='', theme='light', cls=''):
             f'<h1 class="page-title" data-split>{split(title)}</h1>{lead_html}{extra}</div></section>')
 
 
+def live_sponsors():
+    # only sponsors whose logo file is in public/assets; with none, the sponsor sections are left out
+    return [sp for sp in SPONSORS if (P / 'assets' / sp[1]).exists()]
+
+
+def sponsor_logos():
+    return '<ul class="sponsor-logos">' + ''.join(
+        f'<li><a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name}"><img src="/assets/{f}" width="{w}" height="{h}" style="--h:{dh}px" loading="lazy" decoding="async" alt="{name}"></a></li>'
+        for name, f, w, h, url, dh in live_sponsors()) + '</ul>'
+
+
 def section_head(title, lead='', action='', cls=''):
     lead_html = f'<p class="section-lead">{lead}</p>' if lead else ''
     return f'<div class="section-head {cls}"><div><h2 class="h2" data-split>{split(title)}</h2>{lead_html}</div>{action}</div>'
@@ -276,25 +293,30 @@ spin = f'''<section class="spin" data-theme="dark" data-spin data-frames="{ROBOT
 </div>
 </section>'''
 
+# Sideways photo strip on the home page: this season's events, newest first.
+# (file, w, h, alt, caption, tag, link, strip width vw, top offset vh, drift)
+O16, N9 = '/outreach/#lakeside-2026', '/outreach/#lakeside-pleasant-hill-2026'
 track_items = [
-    ('meet1-team-robot.webp', 1024, 768, 'The team with Eclipse at Meet One', 'The team with Eclipse', 34, 4, 0.6),
-    ('meet1-robot-field.webp', 1120, 1680, 'Eclipse on the competition floor', 'Ready for a match', 20, 18, -0.8),
-    ('meet1-score-118.webp', 1024, 768, 'Match results showing a 118 to 49 win in Qualification 17', 'Q17: 118 to 49', 28, 46, 1.0),
-    ('meet1-robot-game.webp', 1680, 1120, 'Eclipse on the field during a match', 'On the field', 36, 10, -0.5),
-    ('meet1-team-hands.webp', 1680, 1120, 'Helios team members at the event', 'Between matches', 26, 40, 0.9),
-    ('meet1-teammates-strategy.webp', 1120, 1680, 'Two team members talking strategy beside the field', 'Planning the next match', 18, 8, -0.7),
-    ('meet1-robot-workbench.webp', 1680, 1120, 'Eclipse on the workbench in the pits', 'In the pits', 32, 34, 0.5),
+    ('meet2-team-robot.webp', 1680, 1260, 'The Helios team with Eclipse at East Bay League Meet 2', 'The team with Eclipse', 'Meet 2 · Dec 6', MEET2, 34, 4, 0.6),
+    ('meet2-score-120.webp', 1680, 1260, 'Match results showing a 120 to 103 win in Qualification 12', '120 to 103, the event high score', 'Meet 2 · Dec 6', MEET2, 27, 44, 1.0),
+    ('meet2-at-field.webp', 1260, 1680, 'Team members by the driver station at Meet 2', 'At the field', 'Meet 2 · Dec 6', MEET2, 19, 12, -0.8),
+    ('lakeside-nov9-intellikits-talk.webp', 2000, 923, 'Helios members explaining IntelliKits to kids in Pleasant Hill', 'Explaining IntelliKits', 'Outreach · Nov 9', N9, 38, 30, 0.5),
+    ('lakeside-nov9-testing.webp', 1600, 1200, 'Helios members trying out a yellow IntelliKits car', 'Trying out a car', 'Outreach · Nov 9', N9, 24, 6, -0.6),
+    ('meet1-robot-field.webp', 1120, 1680, 'Eclipse on the competition floor at Meet One', 'Ready for a match', 'Meet One · Nov 1', MEET1, 19, 20, 0.8),
+    ('meet1-score-118.webp', 1024, 768, 'Match results showing a 118 to 49 win in Qualification 17', 'Q17: 118 to 49', 'Meet One · Nov 1', MEET1, 27, 42, -0.9),
+    ('lakeside-oct16-race.webp', 1600, 1200, 'Two kids, seen from behind, lining up their cars for a race while Helios members wait at the finish', 'Racing the cars', 'Outreach · Oct 16', O16, 32, 8, 0.7),
+    ('lakeside-oct16-building.webp', 1600, 1200, 'Helios members putting together a blue IntelliKits car', 'Putting a car together', 'Outreach · Oct 16', O16, 24, 38, -0.5),
 ]
 track_html = ''.join(
-    f'<figure class="track-item" style="--w:{w}vw;--y:{y}vh" data-drift="{dr}"><div class="track-img"><img src="/assets/{f}" width="{iw}" height="{ih}" loading="lazy" decoding="async" alt="{alt}"></div><figcaption>{cap}</figcaption></figure>'
-    for f, iw, ih, alt, cap, w, y, dr in track_items)
+    f'<figure class="track-item" style="--w:{w}vw;--y:{y}vh" data-drift="{dr}"><a class="track-link" href="{href}"><div class="track-img"><img src="/assets/{f}" width="{iw}" height="{ih}" loading="lazy" decoding="async" alt="{alt}"></div><figcaption><span class="track-tag">{tag}</span>{cap}</figcaption></a></figure>'
+    for f, iw, ih, alt, cap, tag, href, w, y, dr in track_items)
 track = f'''<section class="track" data-theme="light" data-track aria-labelledby="track-title">
 <div class="track-sticky">
-<p class="track-ghost" aria-hidden="true" data-track-ghost>Meet One</p>
+<p class="track-ghost" aria-hidden="true" data-track-ghost>2026–27</p>
 <div class="track-rail" data-track-rail>
-<div class="track-intro"><p class="page-meta">East Bay League · Nov 1, 2026</p><h2 class="h2" id="track-title" data-split>{split('Meet *One*')}</h2><p>Our first league meet of the season, at Quarry Lane. In Qualification 17 our alliance won 118 to 49, the highest score of the event.</p></div>
+<div class="track-intro"><p class="page-meta">BIOBUZZ season so far</p><h2 class="h2" id="track-title" data-split>{split('Our *events*')}</h2><p>Two East Bay League meets and two IntelliKits workshops for kids in Concord and Pleasant Hill. We’re 2nd in the league at 9-1-0.</p></div>
 {track_html}
-<a class="track-end" href="{MEET1}"><span>See all 9 photos</span>{arrow}</a>
+<a class="track-end" href="/events/"><span>All events</span>{arrow}</a>
 </div>
 </div>
 </section>'''
@@ -330,7 +352,12 @@ outreach_home = f'''<section class="section outreach-home" data-theme="light"><d
 </div>
 </div></section>'''
 
-home = home_hero + marquee_band + intro + spin + track + season_split + team_wall + outreach_home
+sponsors_home = f'''<section class="section sponsors-band" data-theme="light" aria-labelledby="sponsors-title"><div class="container">
+<div class="sponsors-head"><h2 class="sponsors-title" id="sponsors-title">Thank you to our <span class="serif">sponsors</span></h2>{tlink('/sponsor/', 'Become a sponsor')}</div>
+{sponsor_logos()}
+</div></section>''' if live_sponsors() else ''
+
+home = home_hero + marquee_band + intro + spin + track + season_split + team_wall + outreach_home + sponsors_home
 page('Home', 'Helios is FTC Team 5214 from The Quarry Lane School in Dublin, California. See our robot, our seasons, our team and our outreach.', 'home', home, loader=True)
 
 # ================================================================ ABOUT
@@ -937,7 +964,12 @@ sp_form = f'''<section class="section sp-contact" id="sponsor-form" data-theme="
 </form>
 </div></section>'''
 
-sponsor = sp_hero + impact + builder + tier_table + budget + bonfire + success + community + sp_form + f'<script type="application/json" id="sponsor-data">{sponsor_data}</script>'
+sp_current = f'''<section class="section sp-current" data-theme="light" aria-labelledby="sp-current-title"><div class="container">
+<div class="sponsors-head"><h2 class="sponsors-title" id="sp-current-title">Our 2026–27 <span class="serif">sponsors</span></h2><p class="sponsors-note">Thank you for backing Helios this season.</p></div>
+{sponsor_logos()}
+</div></section>''' if live_sponsors() else ''
+
+sponsor = sp_hero + sp_current + impact + builder + tier_table + budget + bonfire + success + community + sp_form + f'<script type="application/json" id="sponsor-data">{sponsor_data}</script>'
 page('Sponsor', f'Sponsor Helios FTC 5214. It costs about {money(BUDGET_TOTAL)} to run the team for a year. See our five sponsorship tiers, what each one includes and where the money goes.', 'sponsor', sponsor, '/sponsor/')
 
 
