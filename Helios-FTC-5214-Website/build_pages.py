@@ -20,6 +20,7 @@ MEET2 = '/seasons/biobuzz/east-bay-meet-two/'
 # Current sponsors: (name, logo file in public/assets, logo width, logo height, website, display height in px)
 SPONSORS = [
     ('FluidCloud', 'sponsor-fluidcloud.png', 1000, 128, 'https://www.fluidcloud.com/', 48),
+    ('OSH Cut', 'sponsor-oshcut.png', 751, 370, 'https://www.oshcut.com/', 84),
     ('Slack', 'sponsor-slack.png', 400, 400, 'https://slack.com/', 76),
     ('The Quarry Lane School', 'sponsor-quarry-lane.png', 200, 223, 'https://www.quarrylane.org/', 96),
 ]

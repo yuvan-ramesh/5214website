@@ -1213,11 +1213,14 @@ body[data-page="sponsor"] .footer-top { grid-template-columns: 1fr; }
 .sponsors-title { font-weight: 860; font-stretch: 118%; font-size: clamp(26px, 3.2vw, 46px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; }
 .sponsors-title .serif { text-transform: none; }
 .sponsors-note { color: var(--ink-2); }
-.sponsor-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
-.sponsor-logos a { display: flex; align-items: center; justify-content: center; height: clamp(110px, 12vw, 170px); padding: clamp(18px, 2.4vw, 36px); border: 1px solid var(--paper-3); border-radius: 18px; background: #fff; transition: border-color .3s var(--ease), transform .5s var(--ease); }
+.sponsor-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
+.sponsor-logos a { display: flex; align-items: center; justify-content: center; height: clamp(110px, 12vw, 170px); padding: clamp(16px, 2vw, 32px); border: 1px solid var(--paper-3); border-radius: 18px; background: #fff; transition: border-color .3s var(--ease), transform .5s var(--ease); }
 .sponsor-logos a:hover { border-color: var(--ink); transform: translateY(-3px); }
 .sponsor-logos a:focus-visible { outline: 2px solid var(--flare); outline-offset: 4px; }
 .sponsor-logos img { width: auto; height: auto; max-width: 100%; max-height: min(var(--h, 64px), 100%); object-fit: contain; }
+@media (max-width: 1024px) {
+  .sponsor-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 700px) {
   .sponsor-logos { grid-template-columns: 1fr; }
   .sponsor-logos a { height: 104px; }
