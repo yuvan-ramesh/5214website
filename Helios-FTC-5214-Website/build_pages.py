@@ -5,6 +5,7 @@ Styles: public/assets/styles.css   Behaviour: public/assets/main.js
 Robot images: public/assets/robot/ (photo of Eclipse + our Onshape CAD from the same angle, see README)
 """
 from pathlib import Path
+import struct
 from html import escape
 import json
 import re
@@ -17,13 +18,38 @@ INSTAGRAM = 'https://www.instagram.com/ftc5214helios/'
 EMAIL = '5214.helios@gmail.com'
 MEET1 = '/seasons/biobuzz/east-bay-meet-one/'
 MEET2 = '/seasons/biobuzz/east-bay-meet-two/'
-# Current sponsors: (name, logo file in public/assets, logo width, logo height, website, display height in px)
+# Current sponsors, by tier. A logo file that isn't in public/assets yet shows as the name in plain text.
+# (tier, name, logo file in public/assets, website, logo height in px before the tier's scale)
 SPONSORS = [
-    ('FluidCloud', 'sponsor-fluidcloud.png', 1000, 128, 'https://www.fluidcloud.com/', 48),
-    ('OSH Cut', 'sponsor-oshcut.png', 751, 370, 'https://www.oshcut.com/', 84),
-    ('Slack', 'sponsor-slack.png', 400, 400, 'https://slack.com/', 76),
-    ('The Quarry Lane School', 'sponsor-quarry-lane.png', 200, 223, 'https://www.quarrylane.org/', 96),
+    ('corona', 'The Quarry Lane School', 'sponsor-quarry-lane.png', 'https://www.quarrylane.org/', 96),
+    ('flare', 'FluidCloud', 'sponsor-fluidcloud.png', 'https://www.fluidcloud.com/', 48),
+    ('plasma', 'OSH Cut', 'sponsor-oshcut.png', 'https://www.oshcut.com/', 84),
+    ('plasma', 'ServoCity', 'sponsor-servocity.png', 'https://www.servocity.com/', 56),
+    ('radiance', 'Slack', 'sponsor-slack.png', 'https://slack.com/', 76),
+    ('radiance', 'Notion', 'sponsor-notion.png', 'https://www.notion.com/', 64),
+    ('radiance', 'Nexxen', 'sponsor-nexxen.png', 'https://www.nexxen.com/', 48),
+    ('radiance', 'AMD', 'sponsor-amd.png', 'https://www.amd.com/', 44),
+    ('radiance', 'eBay', 'sponsor-ebay.png', 'https://www.ebay.com/', 56),
 ]
+TIERS = [  # key, name, min, max (None = no cap), label
+    ('core', 'Core', 0, 299, 'Up to $299'),
+    ('radiance', 'Radiance', 300, 499, '$300–$499'),
+    ('plasma', 'Plasma', 500, 999, '$500–$999'),
+    ('flare', 'Flare', 1000, 1999, '$1,000–$1,999'),
+    ('corona', 'Corona', 2000, None, '$2,000+'),
+]
+TIER_ICONS = {
+    'core': '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="currentColor"/>',
+    'radiance': '<circle cx="12" cy="12" r="4.2" fill="currentColor"/>' + ''.join(
+        f'<path d="M12 {1.8} V{5.2}" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="rotate({a} 12 12)"/>' for a in range(0, 360, 45)),
+    'plasma': ''.join(f'<path d="M3 {y}c2.2-2.6 4.3-2.6 6.5 0s4.3 2.6 6.5 0 3.7-2.2 5-.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' for y in (7.5, 12.5, 17.5)),
+    'flare': '<path d="M12 2.8c.6 3.2 4.6 5.4 4.6 10.1A4.6 4.6 0 0 1 12 17.5a4.6 4.6 0 0 1-4.6-4.6c0-2 1-3.4 2-4.4.2 1.4.9 2.4 1.9 2.8-.4-3.1.4-6.1.7-8.5Z" fill="currentColor"/><path d="M8.5 20.6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    'corona': '<circle cx="12" cy="12" r="5.2" fill="currentColor"/>' + ''.join(
+        f'<path d="M12 {1.6} V{4.4}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" transform="rotate({a} 12 12)"/>' for a in range(0, 360, 30)),
+}
+
+def tier_icon(key):
+    return f'<svg class="tier-icon" viewBox="0 0 24 24" aria-hidden="true">{TIER_ICONS[key]}</svg>'
 MEET2_FIRST = 'https://ftc-events.firstinspires.org/2026/USCANOEBM2'
 EXT = ' target="_blank" rel="noopener noreferrer"'
 
@@ -221,15 +247,33 @@ def page_hero(title, lead, meta='', extra='', top='', theme='light', cls=''):
             f'<h1 class="page-title" data-split>{split(title)}</h1>{lead_html}{extra}</div></section>')
 
 
-def live_sponsors():
-    # only sponsors whose logo file is in public/assets; with none, the sponsor sections are left out
-    return [sp for sp in SPONSORS if (P / 'assets' / sp[1]).exists()]
+def img_size(path):
+    # width and height of a PNG or SVG, without needing Pillow
+    data = path.read_bytes()
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return struct.unpack('>II', data[16:24])
+    m = re.search(rb'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', data[:4000])
+    return (round(float(m.group(1))), round(float(m.group(2)))) if m else (0, 0)
 
 
-def sponsor_logos():
-    return '<ul class="sponsor-logos">' + ''.join(
-        f'<li><a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name}"><img src="/assets/{f}" width="{w}" height="{h}" style="--h:{dh}px" loading="lazy" decoding="async" alt="{name}"></a></li>'
-        for name, f, w, h, url, dh in live_sponsors()) + '</ul>'
+def sponsor_wall():
+    rows = ''
+    for key, tname, *_ in reversed(TIERS):
+        items = [sp for sp in SPONSORS if sp[0] == key]
+        if not items:
+            continue
+        cells = ''
+        for _, name, f, url, dh in items:
+            path = P / 'assets' / f
+            if path.exists():
+                w, h = img_size(path)
+                wh = f' width="{w}" height="{h}"' if w and h else ''
+                inner = f'<img src="/assets/{f}"{wh} style="--h:{dh}px" loading="lazy" decoding="async" alt="{name}">'
+            else:
+                inner = f'<span class="sponsor-name">{name}</span>'
+            cells += f'<li><a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name}">{inner}</a></li>'
+        rows += f'<div class="sponsor-tier tier--{key}"><p class="sponsor-tier-label"><span class="sponsor-tier-icon">{tier_icon(key)}</span>{tname}</p><ul class="sponsor-logos">{cells}</ul></div>'
+    return f'<div class="sponsor-wall">{rows}</div>'
 
 
 def section_head(title, lead='', action='', cls=''):
@@ -355,8 +399,8 @@ outreach_home = f'''<section class="section outreach-home" data-theme="light"><d
 
 sponsors_home = f'''<section class="section sponsors-band" data-theme="light" aria-labelledby="sponsors-title"><div class="container">
 <div class="sponsors-head"><h2 class="sponsors-title" id="sponsors-title">Thank you to our <span class="serif">sponsors</span></h2>{tlink('/sponsor/', 'Become a sponsor')}</div>
-{sponsor_logos()}
-</div></section>''' if live_sponsors() else ''
+{sponsor_wall()}
+</div></section>'''
 
 home = home_hero + marquee_band + intro + spin + track + season_split + team_wall + outreach_home + sponsors_home
 page('Home', 'Helios is FTC Team 5214 from The Quarry Lane School in Dublin, California. See our robot, our seasons, our team and our outreach.', 'home', home, loader=True)
@@ -725,13 +769,6 @@ events_page = page_hero('Events', 'Every competition and outreach event we’ve 
 page('Events', 'Every competition and outreach event Helios FTC 5214 has been to, including East Bay League meets and IntelliKits workshops.', 'events', events_page, '/events/')
 
 # ================================================================ SPONSOR
-TIERS = [  # key, name, min, max (None = no cap), label
-    ('core', 'Core', 0, 299, 'Up to $299'),
-    ('radiance', 'Radiance', 300, 499, '$300–$499'),
-    ('plasma', 'Plasma', 500, 999, '$500–$999'),
-    ('flare', 'Flare', 1000, 1999, '$1,000–$1,999'),
-    ('corona', 'Corona', 2000, None, '$2,000+'),
-]
 PERKS = [  # perk, first tier index that gets it
     ('Sponsor sticker on our robot', 0),
     ('Your logo on our team hoodie', 1),
@@ -754,20 +791,9 @@ BUDGET = [  # category, dollars, what it pays for (estimated yearly expenses, sp
 ]
 BUDGET_TOTAL = sum(b[1] for b in BUDGET)
 BUDGET_COLORS = ['#E0441F', '#EA6328', '#F08532', '#F6A32C', '#F7C04E', '#F3D58A', '#C29A62', '#7E6650', '#33302C']
-TIER_ICONS = {
-    'core': '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="currentColor"/>',
-    'radiance': '<circle cx="12" cy="12" r="4.2" fill="currentColor"/>' + ''.join(
-        f'<path d="M12 {1.8} V{5.2}" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="rotate({a} 12 12)"/>' for a in range(0, 360, 45)),
-    'plasma': ''.join(f'<path d="M3 {y}c2.2-2.6 4.3-2.6 6.5 0s4.3 2.6 6.5 0 3.7-2.2 5-.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' for y in (7.5, 12.5, 17.5)),
-    'flare': '<path d="M12 2.8c.6 3.2 4.6 5.4 4.6 10.1A4.6 4.6 0 0 1 12 17.5a4.6 4.6 0 0 1-4.6-4.6c0-2 1-3.4 2-4.4.2 1.4.9 2.4 1.9 2.8-.4-3.1.4-6.1.7-8.5Z" fill="currentColor"/><path d="M8.5 20.6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-    'corona': '<circle cx="12" cy="12" r="5.2" fill="currentColor"/>' + ''.join(
-        f'<path d="M12 {1.6} V{4.4}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" transform="rotate({a} 12 12)"/>' for a in range(0, 360, 30)),
-}
 BONFIRE_ICON = '<svg class="tier-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 2.7 3.9 4.6 3.9 8.6A3.9 3.9 0 0 1 12 15a3.9 3.9 0 0 1-3.9-3.9c0-1.7.8-2.9 1.7-3.8.2 1.2.8 2 1.6 2.4-.3-2.6.3-5.2.6-7.2Z" fill="currentColor"/><path d="m4.5 20.5 15-4m-15 0 15 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
 
 
-def tier_icon(key):
-    return f'<svg class="tier-icon" viewBox="0 0 24 24" aria-hidden="true">{TIER_ICONS[key]}</svg>'
 check = '<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6 7.4-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 lock = '<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9" stroke="currentColor" stroke-width="1.6"/></svg>'
 download = '<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10m-4.5-4.5L10 13l4.5-4.5M4 16.5h12" stroke="currentColor" stroke-width="1.9"/></svg>'
@@ -967,8 +993,8 @@ sp_form = f'''<section class="section sp-contact" id="sponsor-form" data-theme="
 
 sp_current = f'''<section class="section sp-current" data-theme="light" aria-labelledby="sp-current-title"><div class="container">
 <div class="sponsors-head"><h2 class="sponsors-title" id="sp-current-title">Our 2026–27 <span class="serif">sponsors</span></h2><p class="sponsors-note">Thank you for backing Helios this season.</p></div>
-{sponsor_logos()}
-</div></section>''' if live_sponsors() else ''
+{sponsor_wall()}
+</div></section>'''
 
 sponsor = sp_hero + sp_current + impact + builder + tier_table + budget + bonfire + success + community + sp_form + f'<script type="application/json" id="sponsor-data">{sponsor_data}</script>'
 page('Sponsor', f'Sponsor Helios FTC 5214. It costs about {money(BUDGET_TOTAL)} to run the team for a year. See our five sponsorship tiers, what each one includes and where the money goes.', 'sponsor', sponsor, '/sponsor/')
