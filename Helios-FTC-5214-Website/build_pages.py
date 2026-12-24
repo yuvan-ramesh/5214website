@@ -24,12 +24,12 @@ SPONSORS = [
     ('corona', 'The Quarry Lane School', 'sponsor-quarry-lane.png', 'https://www.quarrylane.org/', 96),
     ('flare', 'FluidCloud', 'sponsor-fluidcloud.png', 'https://www.fluidcloud.com/', 48),
     ('plasma', 'OSH Cut', 'sponsor-oshcut.png', 'https://www.oshcut.com/', 84),
-    ('plasma', 'ServoCity', 'sponsor-servocity.png', 'https://www.servocity.com/', 56),
+    ('plasma', 'ServoCity', 'sponsor-servocity.png', 'https://www.servocity.com/', 60),
     ('radiance', 'Slack', 'sponsor-slack.png', 'https://slack.com/', 76),
-    ('radiance', 'Notion', 'sponsor-notion.png', 'https://www.notion.com/', 64),
+    ('radiance', 'Notion', 'sponsor-notion.png', 'https://www.notion.com/', 62),
     ('radiance', 'Nexxen', 'sponsor-nexxen.png', 'https://www.nexxen.com/', 48),
     ('radiance', 'AMD', 'sponsor-amd.png', 'https://www.amd.com/', 44),
-    ('radiance', 'eBay', 'sponsor-ebay.png', 'https://www.ebay.com/', 56),
+    ('radiance', 'eBay', 'sponsor-ebay.png', 'https://www.ebay.com/', 58),
 ]
 TIERS = [  # key, name, min, max (None = no cap), label
     ('core', 'Core', 0, 299, 'Up to $299'),
