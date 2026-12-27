@@ -19,7 +19,8 @@ EMAIL = '5214.helios@gmail.com'
 MEET1 = '/seasons/biobuzz/east-bay-meet-one/'
 MEET2 = '/seasons/biobuzz/east-bay-meet-two/'
 # Current sponsors, by tier. A logo file that isn't in public/assets yet shows as the name in plain text.
-# (tier, name, logo file in public/assets, website, logo height in px before the tier's scale)
+# (tier, name, logo file in public/assets, website or None, logo height in px before the tier's scale,
+#  and optionally True to print the name next to a logo that is only an icon)
 SPONSORS = [
     ('corona', 'The Quarry Lane School', 'sponsor-quarry-lane.png', 'https://www.quarrylane.org/', 96),
     ('flare', 'FluidCloud', 'sponsor-fluidcloud.png', 'https://www.fluidcloud.com/', 48),
@@ -30,6 +31,7 @@ SPONSORS = [
     ('radiance', 'Nexxen', 'sponsor-nexxen.png', 'https://www.nexxen.com/', 48),
     ('radiance', 'AMD', 'sponsor-amd.png', 'https://www.amd.com/', 44),
     ('radiance', 'eBay', 'sponsor-ebay.png', 'https://www.ebay.com/', 58),
+    ('radiance', 'Ignite Pathways', 'sponsor-ignite-pathways.png', None, 60, True),
 ]
 TIERS = [  # key, name, min, max (None = no cap), label
     ('core', 'Core', 0, 299, 'Up to $299'),
@@ -263,15 +265,21 @@ def sponsor_wall():
         if not items:
             continue
         cells = ''
-        for _, name, f, url, dh in items:
+        for _, name, f, url, dh, *opt in items:
             path = P / 'assets' / f
             if path.exists():
                 w, h = img_size(path)
                 wh = f' width="{w}" height="{h}"' if w and h else ''
-                inner = f'<img src="/assets/{f}"{wh} style="--h:{dh}px" loading="lazy" decoding="async" alt="{name}">'
+                with_name = bool(opt and opt[0])
+                inner = f'<img src="/assets/{f}"{wh} style="--h:{dh}px" loading="lazy" decoding="async" alt="{"" if with_name else name}">'
+                if with_name:
+                    inner += f'<span class="sponsor-name sponsor-name--tag">{name}</span>'
             else:
                 inner = f'<span class="sponsor-name">{name}</span>'
-            cells += f'<li><a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name}">{inner}</a></li>'
+            if url:
+                cells += f'<li><a class="sponsor-card" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name}">{inner}</a></li>'
+            else:
+                cells += f'<li><div class="sponsor-card">{inner}</div></li>'
         rows += f'<div class="sponsor-tier tier--{key}"><p class="sponsor-tier-label"><span class="sponsor-tier-icon">{tier_icon(key)}</span>{tname}</p><ul class="sponsor-logos">{cells}</ul></div>'
     return f'<div class="sponsor-wall">{rows}</div>'
 
