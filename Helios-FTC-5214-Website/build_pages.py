@@ -31,7 +31,7 @@ SPONSORS = [
     ('radiance', 'Nexxen', 'sponsor-nexxen.png', 'https://www.nexxen.com/', 48),
     ('radiance', 'AMD', 'sponsor-amd.png', 'https://www.amd.com/', 44),
     ('radiance', 'eBay', 'sponsor-ebay.png', 'https://www.ebay.com/', 58),
-    ('radiance', 'Ignite Pathways', 'sponsor-ignite-pathways.png', None, 60, True),
+    ('radiance', 'Ignite Pathways', 'sponsor-ignite-pathways.png', 'https://www.ignitepathways.org/', 60, True),
 ]
 TIERS = [  # key, name, min, max (None = no cap), label
     ('core', 'Core', 0, 299, 'Up to $299'),
