@@ -28,10 +28,10 @@ SPONSORS = [
     ('plasma', 'OSH Cut', 'sponsor-oshcut.png', 'https://www.oshcut.com/', 84),
     ('plasma', 'ServoCity', 'sponsor-servocity.png', 'https://www.servocity.com/', 60),
     ('plasma', 'AMD', 'sponsor-amd.png', 'https://www.amd.com/', 44),
-    ('radiance', 'Slack', 'sponsor-slack.png', 'https://slack.com/', 76),
-    ('radiance', 'Notion', 'sponsor-notion.png', 'https://www.notion.com/', 62),
     ('radiance', 'Nexxen', 'sponsor-nexxen.png', 'https://www.nexxen.com/', 48),
     ('radiance', 'Ignite Pathways', 'sponsor-ignite-pathways.png', 'https://www.ignitepathways.org/', 60, True),
+    ('core', 'Slack', 'sponsor-slack.png', 'https://slack.com/', 76),
+    ('core', 'Notion', 'sponsor-notion.png', 'https://www.notion.com/', 62),
 ]
 TIERS = [  # key, name, min, max (None = no cap), label
     ('core', 'Core', 0, 299, 'Up to $299'),
