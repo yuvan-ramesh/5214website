@@ -1241,3 +1241,8 @@ a.sponsor-card:focus-visible { outline: 2px solid var(--flare); outline-offset: 
   .sponsor-card { padding: 12px 14px; }
 }
 .sp-current + .section { padding-top: clamp(64px, 7vw, 112px); }
+
+/* small site credit in the footer corner */
+.footer-credit { display: inline-block; margin-left: 14px; white-space: nowrap; font-size: 11px; color: inherit; opacity: .45; transition: opacity .3s var(--ease); }
+@media (max-width: 700px) { .footer-credit { display: block; margin: 6px 0 0; } }
+.footer-credit:hover, .footer-credit:focus-visible { opacity: .9; }

@@ -221,7 +221,7 @@ def footer():
 </div>
 <div class="footer-sun" data-footer-sun aria-hidden="true">{SUN}</div>
 <a class="footer-logo" href="/" aria-label="Helios home">{LOGO}</a>
-<div class="footer-bottom"><span>© <span data-year>2026</span> Helios, FTC Team 5214, Dublin, California</span><span>Student team website. Not an official FIRST site.</span></div>
+<div class="footer-bottom"><span>© <span data-year>2026</span> Helios, FTC Team 5214, Dublin, California</span><span>Student team website. Not an official FIRST site.<a class="footer-credit" href="https://azaanraza.vercel.app/" target="_blank" rel="noopener noreferrer">Built by Azaan Raza</a></span></div>
 </div>
 </footer>'''
 
