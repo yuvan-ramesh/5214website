@@ -30,6 +30,7 @@ SPONSORS = [
     ('plasma', 'AMD', 'sponsor-amd.png', 'https://www.amd.com/', 44),
     ('radiance', 'Nexxen', 'sponsor-nexxen.png', 'https://www.nexxen.com/', 48),
     ('radiance', 'Ignite Pathways', 'sponsor-ignite-pathways.png', 'https://www.ignitepathways.org/', 60, True),
+    ('radiance', 'Quantum Robotics', 'sponsor-quantum-robotics.png', 'https://quantum-robotics.ai/', 66),
     ('core', 'Slack', 'sponsor-slack.png', 'https://slack.com/', 76),
     ('core', 'Notion', 'sponsor-notion.png', 'https://www.notion.com/', 62),
 ]
